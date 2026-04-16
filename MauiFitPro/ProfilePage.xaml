@@ -1,0 +1,100 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.ProfilePage">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="0">
+            <Image Source="bg.jpg" Aspect="AspectFill"/>
+
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="15">
+
+                    <!-- PROFILE IMAGE -->
+                    <Border StrokeThickness="0"
+                            HeightRequest="100"
+                            WidthRequest="100"
+                            StrokeShape="RoundRectangle 50"
+                            HorizontalOptions="Center">
+
+                        <Image Source="profile.jpg" Aspect="AspectFill"/>
+                    </Border>
+
+                    <!-- NAME -->
+                    <Label Text="John Doe"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           TextColor="Black"/>
+
+                    <!-- INFO -->
+                    <Border Style="{StaticResource GlassCard}">
+                        <VerticalStackLayout>
+                            <Label Text="Weight: 70kg"/>
+                            <Label Text="Height: 170cm"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- BOTTOM NAVIGATION (FIXED) -->
+        <Border Grid.Row="1"
+                BackgroundColor="#000000"
+                StrokeThickness="0"
+                Padding="10">
+
+            <Grid ColumnDefinitions="*,*,*,*,*">
+
+                <!-- HOME -->
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoHome"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="home2.png" HeightRequest="24"/>
+                    <Label Text="Home" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- WORKOUT -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoWorkouts"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="workout2.png" HeightRequest="24"/>
+                    <Label Text="Workouts" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- SCHEDULE -->
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoSchedule"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="calendar2.png" HeightRequest="24"/>
+                    <Label Text="Schedule" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- PROGRESS -->
+                <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoProgress"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="chart2.png" HeightRequest="24"/>
+                    <Label Text="Progress" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- PROFILE -->
+                <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoProfile"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="user2.png" HeightRequest="24"/>
+                    <Label Text="Profile" FontSize="10"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

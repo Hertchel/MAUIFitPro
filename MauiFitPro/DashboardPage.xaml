@@ -1,0 +1,199 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.DashboardPage">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="0">
+            <Image Source="bg.jpg" Aspect="AspectFill"/>
+
+            <ScrollView>
+                <VerticalStackLayout Padding="20" Spacing="18">
+
+                    <!-- HEADER -->
+                    <Label Text="Dashboard"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="Black"/>
+
+                    <!-- WEEK PLAN -->
+                    <Label Text="This Week’s Plan"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                        <Border Style="{StaticResource GlassCard}">
+                            <VerticalStackLayout>
+                                <Label Text="Bulking" FontAttributes="Bold"/>
+                                <Label Text="🔥" FontSize="20"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource GlassCard}">
+                            <VerticalStackLayout>
+                                <Label Text="Training Level"/>
+                                <Label Text="Intermediate" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </Grid>
+
+                    <!-- DAILY PROGRESS -->
+                    <Label Text="Daily Progress" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Label Text="Calories"/>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="8,450 / 10,000"/>
+                                <Label Text="45/60" Grid.Column="1"/>
+                            </Grid>
+
+                            <ProgressBar Progress="0.85"/>
+
+                            <Label Text="Protein"/>
+                            <ProgressBar Progress="0.7"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- FEATURED WORKOUT -->
+                    <Label Text="Featured Workout" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <VerticalStackLayout Spacing="10">
+
+                            <HorizontalStackLayout Spacing="10">
+                                <Image Source="workout.jpg"
+                                       WidthRequest="70"
+                                       HeightRequest="70"/>
+
+                                <VerticalStackLayout>
+                                    <Label Text="High Plank"
+                                           FontAttributes="Bold"/>
+                                    <Label Text="3 sets • Beginner"/>
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+
+                            <Button Text="Start Session"
+                                    BackgroundColor="#20C997"
+                                    TextColor="Black"
+                                    CornerRadius="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- NUTRITION -->
+                    <Label Text="Nutrition Log" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="25">
+
+                            <VerticalStackLayout>
+                                <Label Text="🍳"/>
+                                <Label Text="Breakfast" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout>
+                                <Label Text="🍛"/>
+                                <Label Text="Lunch" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout>
+                                <Label Text="🍗"/>
+                                <Label Text="Dinner" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout>
+                                <Label Text="🥤"/>
+                                <Label Text="Snack" FontSize="10"/>
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <!-- COMMUNITY -->
+                    <Label Text="Community" FontAttributes="Bold"/>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <HorizontalStackLayout Spacing="10">
+
+                            <Image Source="profile.jpg"
+                                   WidthRequest="40"
+                                   HeightRequest="40"/>
+
+                            <VerticalStackLayout>
+                                <Label Text="Hannah" FontAttributes="Bold"/>
+                                <Label Text="I finished 5km session!" FontSize="12"/>
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- BOTTOM NAVIGATION -->
+        <Border Grid.Row="1"
+                BackgroundColor="#000000"
+                StrokeThickness="0"
+                Padding="10"
+                Opacity="25">
+
+            <Grid ColumnDefinitions="*,*,*,*,*">
+
+                <!-- HOME -->
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoHome"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="home2.png" HeightRequest="24"/>
+                    <Label Text="Home" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- WORKOUT -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoWorkouts"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="workout2.png" HeightRequest="24"/>
+                    <Label Text="Workouts" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- SCHEDULE -->
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoSchedule"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="calendar2.png" HeightRequest="24"/>
+                    <Label Text="Schedule" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- PROGRESS -->
+                <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoProgress"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="chart2.png" HeightRequest="24"/>
+                    <Label Text="Progress" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- PROFILE -->
+                <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoProfile"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="user2.png" HeightRequest="24"/>
+                    <Label Text="Profile" FontSize="10"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

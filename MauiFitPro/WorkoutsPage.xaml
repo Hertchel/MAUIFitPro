@@ -1,0 +1,90 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiFitPro.Pages.WorkoutsPage">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- MAIN CONTENT -->
+        <CollectionView Grid.Row="0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border Style="{StaticResource GlassCard}" Margin="10">
+                        <HorizontalStackLayout Spacing="10">
+
+                            <Image Source="workout.jpg"
+                                   WidthRequest="80"
+                                   HeightRequest="80"/>
+
+                            <VerticalStackLayout>
+                                <Label Text="High Plank"
+                                       FontAttributes="Bold"/>
+                                <Button Text="Start Session"/>
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- BOTTOM NAVIGATION -->
+        <Border Grid.Row="1"
+                BackgroundColor="#0000000"
+                StrokeThickness="0"
+                Padding="10">
+
+            <Grid ColumnDefinitions="*,*,*,*,*">
+
+                <!-- HOME -->
+                <VerticalStackLayout HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoHome"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="home2.png" HeightRequest="24"/>
+                    <Label Text="Home" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- WORKOUT -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoWorkouts"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="workout2.png" HeightRequest="24"/>
+                    <Label Text="Workouts" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- SCHEDULE -->
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoSchedule"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="calendar2.png" HeightRequest="24"/>
+                    <Label Text="Schedule" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- PROGRESS -->
+                <VerticalStackLayout Grid.Column="3" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoProgress"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="chart2.png" HeightRequest="24"/>
+                    <Label Text="Progress" FontSize="10"/>
+                </VerticalStackLayout>
+
+                <!-- PROFILE -->
+                <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoProfile"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image Source="user2.png" HeightRequest="24"/>
+                    <Label Text="Profile" FontSize="10"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>
